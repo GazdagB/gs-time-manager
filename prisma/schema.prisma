@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model TimelineBlock {
+  id  Int @id @default(autoincrement())
+  date DateTime @db.Date
+  label String
+  startTime String
+  endTime String
+  color String 
+  categoryId Int
+  category Category @relation(fields: [categoryId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Category{
+  id Int @id @default(autoincrement())
+  name String 
+  color String
+  timelineBlocks TimelineBlock[]
+}
+
+model DayTheme{
+  id Int @id @default(autoincrement())
+  date DateTime @db.Date @unique
+  theme String
+}
